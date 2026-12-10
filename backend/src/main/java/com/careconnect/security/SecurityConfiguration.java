@@ -37,7 +37,7 @@ public class SecurityConfiguration {
             .cors(cors -> {})
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/health", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                .requestMatchers("/", "/index.html", "/assets/**", "/login", "/register", "/dashboard", "/doctors", "/book/*", "/reschedule/*", "/appointments", "/patients", "/departments", "/availability", "/profile", "/api/auth/register", "/api/auth/login", "/api/health", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(server -> server.jwt(jwt -> {}))
             .build();
