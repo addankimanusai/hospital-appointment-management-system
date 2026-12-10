@@ -120,8 +120,8 @@ function Shell() {
       <Route path="/book/:doctorId" element={allow('PATIENT', <Booking />)} />
       <Route path="/reschedule/:appointmentId" element={allow('PATIENT', <Booking />)} />
       <Route path="/appointments" element={<Appointments />} />
-      <Route path="/patients" element={allow('ADMIN', <Manage kind="patients" />)} />
-      <Route path="/departments" element={allow('ADMIN', <Manage kind="departments" />)} />
+      <Route path="/patients" element={allow('ADMIN', <Manage key="patients" kind="patients" />)} />
+      <Route path="/departments" element={allow('ADMIN', <Manage key="departments" kind="departments" />)} />
       <Route path="/availability" element={allow('DOCTOR', <Availability />)} />
       <Route path="/profile" element={<Profile />} /><Route path="*" element={<Notice title="Page not found" />} />
     </Routes></main></div></div>
