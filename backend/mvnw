@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+if command -v mvn >/dev/null 2>&1; then
+    exec mvn "$@"
+fi
+cache="${HOME}/.m2/wrapper/careconnect"
+maven="$cache/apache-maven-3.9.9/bin/mvn"
+if [ ! -x "$maven" ]; then
+    mkdir -p "$cache"
+    archive=$(mktemp)
+    trap 'rm -f "$archive"' EXIT
+    curl -fsSL https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip -o "$archive"
+    unzip -q "$archive" -d "$cache"
+    chmod +x "$maven"
+fi
+exec "$maven" "$@"
+
